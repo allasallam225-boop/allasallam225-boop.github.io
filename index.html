@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E6B57'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%D8%B9%3C/text%3E%3C/svg%3E">
+<title>علاء سلام — تطبيقات وألعاب</title>
+<meta name="description" content="تطبيقات وألعاب عملتها بنفسي: RPS Arena، ليدو أرينا، تطبيق السي في، وفلوسي.">
+<meta property="og:title" content="علاء سلام — تطبيقات وألعاب">
+<meta property="og:description" content="ألعاب وتطبيقات أندرويد عملتها من الموبايل: RPS Arena، ليدو أرينا، تطبيق السي في، وفلوسي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#F7F4EE;
+    --card:#FFFFFF;
+    --ink:#17211D;
+    --muted:#5E6B64;
+    --line:#E7E1D6;
+    --accent:#1E6B57;
+    --accent-soft:#E6F0EB;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--sand);
+    color:var(--ink);
+    font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:56px 0 36px}
+  .mark{
+    width:64px;height:64px;border-radius:50%;
+    background:linear-gradient(145deg,#2A8A6E,#1B5A49);
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-size:28px;font-weight:700;margin-bottom:22px;
+    box-shadow:0 10px 24px rgba(30,107,87,.22);
+  }
+  .hero h1{font-size:clamp(30px,6vw,44px);line-height:1.3;margin:0 0 10px;font-weight:700;letter-spacing:-.2px}
+  .hero p{font-size:clamp(15px,2.4vw,18px);color:var(--muted);margin:0;max-width:36ch}
+  .count{display:inline-flex;gap:8px;align-items:center;margin-top:22px;font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+
+  /* ---------- section ---------- */
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:8px 0 18px}
+  .sec-head h2{font-size:19px;margin:0;font-weight:600}
+  .sec-head span{font-size:13px;color:var(--muted)}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;grid-template-columns:1fr;gap:18px}
+  @media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    box-shadow:0 1px 2px rgba(23,33,29,.04);height:100%;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  @media(hover:hover){.card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(23,33,29,.09)}}
+
+  .cover{position:relative;height:138px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .cover::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(120% 120% at 22% 0%,rgba(255,255,255,.26),transparent 62%);
+  }
+  .cover::after{
+    content:"";position:absolute;width:190px;height:190px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.20);top:-64px;left:-34px;
+    box-shadow:0 0 0 26px rgba(255,255,255,.05);
+  }
+  .ring{
+    position:absolute;width:150px;height:150px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.16);bottom:-88px;right:-26px;
+  }
+  .cover .glyph{
+    position:relative;z-index:1;color:#fff;font-weight:600;
+    font-size:14.5px;letter-spacing:.3px;border:1px solid rgba(255,255,255,.6);
+    border-radius:999px;padding:8px 20px;background:rgba(255,255,255,.06);
+  }
+  .c1{background:linear-gradient(140deg,#2A8A6E,#17564A)}
+  .c2{background:linear-gradient(140deg,#5A6BA8,#33406E)}
+  .c3{background:linear-gradient(140deg,#B08148,#7C5730)}
+  .c4{background:linear-gradient(140deg,#4C819A,#2C5468)}
+  .c5{background:linear-gradient(140deg,#A5647A,#6E3D4F)}
+
+  .body{padding:18px 18px 6px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .tag{align-self:flex-start;font-size:11.5px;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 10px;font-weight:600}
+  .card h3{margin:0;font-size:18.5px;font-weight:700;line-height:1.4}
+  .card p{margin:0;font-size:14px;color:var(--muted);line-height:1.85}
+
+  .foot{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:14px 18px 16px;margin-top:auto;border-top:1px solid #F1EDE5;
+  }
+  .status{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);white-space:nowrap}
+  .dot{width:7px;height:7px;border-radius:50%;background:#2A8A6E}
+  .dot.wait{background:#C08A3E}
+  .dot.new{background:#3E7FB0}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+    font-family:inherit;font-size:13.5px;font-weight:600;
+    padding:9px 16px;border-radius:12px;border:1px solid transparent;
+    background:var(--accent);color:#fff;transition:background .15s ease;
+  }
+  .btn:hover{background:#175A49}
+  .btn.ghost{background:transparent;color:var(--accent);border-color:#CFE0D8}
+  .btn.ghost:hover{background:var(--accent-soft)}
+  .soon{font-size:12.5px;color:#9AA49E}
+
+  /* ---------- about + footer ---------- */
+  .about{
+    margin:44px 0 0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px 22px;
+  }
+  .about h2{margin:0 0 8px;font-size:18px}
+  .about p{margin:0;color:var(--muted);font-size:14.5px;max-width:60ch}
+
+  footer{margin:40px 0 0;padding:26px 0 40px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  footer .name{font-weight:600;font-size:14px}
+  footer .stamp{font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="wrap hero">
+  <div class="mark">ع</div>
+  <h1>علاء سلام</h1>
+  <p>بابني تطبيقات وألعاب للموبايل — من الفكرة للتطبيق اللي بيشتغل على تليفونك.</p>
+  <div class="count">٤ مشاريع · لعبتين · تطبيقين</div>
+</header>
+
+<main class="wrap">
+  <div class="sec-head">
+    <h2>المشاريع</h2>
+    <span>كل مشروع بلينكه</span>
+  </div>
+
+  <div class="grid">
+
+    <!-- 1. RPS Arena -->
+    <article class="card">
+      <div class="cover c1">
+        <span class="ring"></span>
+        <span class="glyph">RPS Arena</span>
+      </div>
+      <div class="body">
+        <span class="tag">لعبة أندرويد</span>
+        <h3>حجر ورقة مقص</h3>
+        <p>لعبة أونلاين مع لاعبين حقيقيين: غرف مع أصحابك، نقاط ومحاولات، وبطولة أسبوعية.</p>
+      </div>
+      <div class="foot">
+        <span class="status"><span class="dot"></span> متاحة الآن</span>
+        <a class="btn" href="https://is.gd/AFhSa9">تحميل للأندرويد</a>
+      </div>
+    </article>
+
+    <!-- 2. Ludo -->
+    <article class="card">
+      <div class="cover c2">
+        <span class="ring"></span>
+        <span class="glyph">Ludo Arena</span>
+      </div>
+      <div class="body">
+        <span class="tag">لعبة أندرويد</span>
+        <h3>ليدو أرينا</h3>
+        <p>ليدو أونلاين من ٢ لـ٤ لاعبين: غرف بكود، بوت بيكمّل المكان، بطولات ومتجر.</p>
+      </div>
+      <div class="foot">
+        <span class="status"><span class="dot wait"></span> قيد التطوير</span>
+        <span class="soon">التحميل قريب</span>
+      </div>
+    </article>
+
+    <!-- 3. CV -->
+    <article class="card">
+      <div class="cover c3">
+        <span class="ring"></span>
+        <span class="glyph">CV Maker</span>
+      </div>
+      <div class="body">
+        <span class="tag">تطبيق أندرويد</span>
+        <h3>تطبيق السي في</h3>
+        <p>تكتب بياناتك وتختار القالب، وتظبط صورتك قبل الحفظ — والتطبيق يطلع سيرة PDF جاهزة للطبع.</p>
+      </div>
+      <div class="foot">
+        <span class="status"><span class="dot"></span> متاحة الآن</span>
+        <a class="btn" href="https://is.gd/aotr3w">تحميل للأندرويد</a>
+      </div>
+    </article>
+
+    <!-- 4. Flousy -->
+    <article class="card">
+      <div class="cover c4">
+        <span class="ring"></span>
+        <span class="glyph">Flousy</span>
+      </div>
+      <div class="body">
+        <span class="tag">تطبيق أندرويد</span>
+        <h3>فلوسي</h3>
+        <p>تطبيق مصاريف أوفلاين: بيتابع الحسابات والأقساط والجمعيات، والبيانات على الموبايل مع نسخة احتياطية بملف.</p>
+      </div>
+      <div class="foot">
+        <span class="status"><span class="dot"></span> متاحة الآن</span>
+        <a class="btn" href="https://is.gd/NwXmPp">تحميل للأندرويد</a>
+      </div>
+    </article>
+
+
+
+  </div>
+
+  <section class="about">
+    <h2>عنّي</h2>
+    <p>بشتغل من الموبايل، وأغلب اللي هنا اتبنى خطوة خطوة: الفكرة، التجربة، وبعدين التطبيق اللي بيشتغل فعلًا. لو عندك فكرة تطبيق أو لعبة، ابعتهالي.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span class="name">علاء سلام</span>
+  <span class="stamp">آخر تحديث ديسمبر ٢٠٢٦</span>
+</footer>
+
+</body>
+</html>
